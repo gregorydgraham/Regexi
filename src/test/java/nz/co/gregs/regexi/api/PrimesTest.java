@@ -12,18 +12,9 @@ public class PrimesTest {
 
 	@Test
 	public void testSieve() {
-		System.out.println("SIEVE: " + SieveOfEratosthenes.REGEX.toString());
+//		System.out.println("SIEVE: " + SieveOfEratosthenes.REGEX.toString());
 
 		// just the test
-		System.out.println(SieveOfEratosthenes.REGEX);
-		for (int j = 0; j < 21; j++) {
-			if (SieveOfEratosthenes.isPrime(j)) {
-				// it's not prime
-				System.out.println("  " + j + " is not prime");
-			} else {
-				System.out.println("  " + j + " PRIME");
-			}
-		}
 		MatcherAssert.assertThat(SieveOfEratosthenes.isPrime(0),is(false));
 		MatcherAssert.assertThat(SieveOfEratosthenes.isPrime(1),is(false));
 		MatcherAssert.assertThat(SieveOfEratosthenes.isPrime(2),is(true));

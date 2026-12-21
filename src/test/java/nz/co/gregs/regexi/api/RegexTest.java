@@ -55,7 +55,6 @@ public class RegexTest {
 
 	@Test
 	public void testWorksWithNullString() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testWorksWithNullString()");
 		Regex regex = Regex.startingAnywhere().asterisk().anyCharacterIncludingLineEnd().atLeastOnceGreedy().literal('-').toRegex();
 		Assert.assertTrue(regex.doesNotMatchTheBeginningOf(null));
 		Assert.assertTrue(regex.doesNotMatchTheEndOf(null));
@@ -70,7 +69,6 @@ public class RegexTest {
 
 	@Test
 	public void testAnyCharacterIncludingLineEnd() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testAnyCharacterIncludingLineEnd()");
 		Regex regex = Regex.startingAnywhere().asterisk().anyCharacterIncludingLineEnd().atLeastOnceGreedy().literal('-').toRegex();
 		Assert.assertTrue(regex.matchesEntireString("*\n-"));
 		Assert.assertTrue(regex.matchesWithinString("1*\nyada-2"));
@@ -86,7 +84,6 @@ public class RegexTest {
 
 	@Test
 	public void testDotAllSection() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testDotAllSection()");
 		Regex regex = Regex.startingAnywhere().beginDotAllSection().asterisk().anyCharacter().atLeastOnceGreedy().endDotAllSection().toRegex();
 		Assert.assertTrue(regex.matchesEntireString("*\n"));
 		Assert.assertTrue(regex.matchesWithinString("1*\n2"));
@@ -102,7 +99,6 @@ public class RegexTest {
 
 	@Test
 	public void testMultilineSupport() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testMultilineSupport()");
 		Regex regex = Regex.multiline().asterisk().newline().anyCharacterIn("a1234 ").atLeastOnceGreedy().toRegex();
 		Assert.assertTrue(regex.matchesEntireString("*\na"));
 		Assert.assertTrue(regex.matchesWithinString("1*\n2"));
@@ -130,7 +126,6 @@ public class RegexTest {
 
 	@Test
 	public void testFindingAnAsterisk() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testFindingAnAsterisk()");
 		Regex regex = Regex.startingAnywhere().asterisk().toRegex();
 		Assert.assertTrue(regex.matchesEntireString("*"));
 		Assert.assertFalse(regex.matchesWithinString("-1"));
@@ -145,7 +140,6 @@ public class RegexTest {
 
 	@Test
 	public void testFindingADot() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testFindingADot()");
 		Regex regex = Regex.startingAnywhere().dot().toRegex();
 		Assert.assertTrue(regex.matchesEntireString("."));
 		Assert.assertFalse(regex.matchesWithinString("-1"));
@@ -160,7 +154,6 @@ public class RegexTest {
 
 	@Test
 	public void testFindingAPlus() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testFindingAPlus()");
 		Regex regex = Regex.startingAnywhere().plus().toRegex();
 		Assert.assertTrue(regex.matchesEntireString("+"));
 		Assert.assertTrue(regex.matchesBeginningOf("+1"));
@@ -186,7 +179,6 @@ public class RegexTest {
 
 	@Test
 	public void testFindingANegativeNumber() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testFindingANegativeNumber()");
 		Regex negativeInteger = Regex.startingAnywhere().negativeInteger().toRegex();
 		Assert.assertTrue(negativeInteger.matchesEntireString("-1"));
 		Assert.assertTrue(negativeInteger.matchesWithinString("-1"));
@@ -198,7 +190,6 @@ public class RegexTest {
 
 	@Test
 	public void testFindingAPositiveNumber() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testFindingAPositiveNumber()");
 		Regex positiveInteger = Regex.startingAnywhere().positiveInteger().toRegex();
 		assertThat(positiveInteger.matchesEntireString("-1"), is(false));
 		assertThat(positiveInteger.matchesWithinString("-1"), is(false));
@@ -216,7 +207,6 @@ public class RegexTest {
 
 	@Test
 	public void testFindingPostgresIntervalValues() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testFindingPostgresIntervalValues()");
 		// -2 days 00:00:00
 		// 1 days 00:00:5.5
 		// 0 days 00:00:-5.5
@@ -225,13 +215,13 @@ public class RegexTest {
 
 		final PartialRegex allowedValue
 				= Regex.startingAnywhere()
-						.literal('-').onceOrNotAtAll()
-						.anyCharacterBetween('0', '9').atLeastOnce();
+						.literal('-').onceOrNotAtAllGreedy()
+						.anyCharacterBetween('0', '9').atLeastOnceGreedy();
 
 		final PartialRegex allowedSeconds
 				= allowedValue.addGroup(
 						Regex.startingAnywhere().literal(".").digits()
-				).onceOrNotAtAll();
+				).onceOrNotAtAllGreedy();
 
 		final PartialRegex separator
 				= Regex.startingAnywhere().beginSetExcluding().excludeRange('0', '9').excludeMinus().endSet().atLeastOnceGreedy();
@@ -259,7 +249,6 @@ public class RegexTest {
 
 	@Test
 	public void testFindingPostgresIntervalValuesWithAOneliner() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testFindingPostgresIntervalValuesWithAOneliner()");
 		// -2 days 00:00:00
 		// 1 days 00:00:5.5
 		// 0 days 00:00:-5.5
@@ -267,22 +256,22 @@ public class RegexTest {
 		//-?[0-9]+([^-0-9])+-?[0-9]+:{1}-?[0-9]+:{1}-?[0-9]+(\.\d+)?
 		Regex pattern
 				= Regex.startingAnywhere()
-						.literal('-').onceOrNotAtAll()
-						.anyCharacterBetween('0', '9').atLeastOnce()
+						.literal('-').onceOrNotAtAllGreedy()
+						.anyCharacterBetween('0', '9').atLeastOnceGreedy()
 						.beginSetExcluding()
 						.excludeRange('0', '9')
 						.excludeMinus()
 						.endSet()
-						.atLeastOnce()
-						.literal('-').onceOrNotAtAll()
-						.anyCharacterBetween('0', '9').atLeastOnce()
+						.atLeastOnceGreedy()
+						.literal('-').onceOrNotAtAllGreedy()
+						.anyCharacterBetween('0', '9').atLeastOnceGreedy()
 						.literal(':').once()
-						.literal('-').onceOrNotAtAll()
-						.anyCharacterBetween('0', '9').atLeastOnce()
+						.literal('-').onceOrNotAtAllGreedy()
+						.anyCharacterBetween('0', '9').atLeastOnceGreedy()
 						.literal(':').once()
-						.literal('-').onceOrNotAtAll()
-						.anyCharacterBetween('0', '9').atLeastOnce().addGroup(Regex.startingAnywhere().literal(".").digits()
-				).onceOrNotAtAll()
+						.literal('-').onceOrNotAtAllGreedy()
+						.anyCharacterBetween('0', '9').atLeastOnceGreedy().addGroup(Regex.startingAnywhere().literal(".").digits()
+				).onceOrNotAtAllGreedy()
 						.toRegex();
 
 		assertThat(pattern.matchesWithinString("-2 days 00:00:00"), is(true));
@@ -300,7 +289,6 @@ public class RegexTest {
 
 	@Test
 	public void testGroupBuilding() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testGroupBuilding()");
 		Regex regex = Regex
 				.startOrGroup()
 				.literal("Amy").or()
@@ -308,7 +296,6 @@ public class RegexTest {
 				.literal("Charlie")
 				.endOrGroup()
 				.toRegex();
-		System.out.println(regex.getRegex());
 		assertThat(regex.getRegex(), is("((Amy)|(Bob)|(Charlie))"));
 
 		assertThat(regex.matchesWithinString("Amy"), is(true));
@@ -352,17 +339,9 @@ public class RegexTest {
 
 	@Test
 	public void testNumberElement() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testNumberElement()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ([-+]?\b[1-9]+\d*(\.{1}\d+)?){1}
 		Regex pattern
 				= Regex.startingAnywhere()
 						.number().once().toRegex();
-		System.out.println(pattern.getRegex());
-//		assertThat(pattern.toRegexString(), is("(([-+]?\\b([1-9]+\\d*|0+(?!\\d)))(\\.{1}(\\d+))?){1}"));
 		assertThat(pattern.getRegex(), is("(([-+]?\\b([1-9]+\\d*|0+(?!\\d)))((\\.){1}(\\d+))?){1}"));
 
 		assertThat(pattern.matchesWithinString("before -1 after"), is(true));
@@ -400,16 +379,9 @@ public class RegexTest {
 
 	@Test
 	public void testApostrophe() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testCharactersWrappedBy()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ([-+]?\b[1-9]+\d*(\.{1}\d+)?){1}
 		Regex pattern
 				= Regex.startingAnywhere()
 						.apostrophe().once().toRegex();
-		System.out.println(pattern.getRegex());
 
 		assertThat(pattern.matchesWithinString("'-1' after"), is(true));
 		assertThat(pattern.matchesWithinString("before '-1m'"), is(true));
@@ -436,16 +408,9 @@ public class RegexTest {
 
 	@Test
 	public void testSingleQuote() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testCharactersWrappedBy()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ([-+]?\b[1-9]+\d*(\.{1}\d+)?){1}
 		Regex pattern
 				= Regex.startingAnywhere()
 						.singlequote().once().toRegex();
-		System.out.println(pattern.getRegex());
 
 		assertThat(pattern.matchesWithinString("'-1' after"), is(true));
 		assertThat(pattern.matchesWithinString("before '-1m'"), is(true));
@@ -472,16 +437,9 @@ public class RegexTest {
 
 	@Test
 	public void testDoubleQuote() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testCharactersWrappedBy()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ([-+]?\b[1-9]+\d*(\.{1}\d+)?){1}
 		Regex pattern
 				= Regex.startingAnywhere()
 						.doublequote().once().toRegex();
-		System.out.println(pattern.getRegex());
 
 		assertThat(pattern.matchesWithinString("\"-1\" after"), is(true));
 		assertThat(pattern.matchesWithinString("before \"-1m\""), is(true));
@@ -508,16 +466,9 @@ public class RegexTest {
 
 	@Test
 	public void testCharactersWrappedBy() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testCharactersWrappedBy()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ([-+]?\b[1-9]+\d*(\.{1}\d+)?){1}
 		Regex pattern
 				= Regex.startingAnywhere()
 						.charactersWrappedBy('\'').once().toRegex();
-		System.out.println(pattern.getRegex());
 
 		assertThat(pattern.matchesWithinString("'-1' after"), is(true));
 		assertThat(pattern.matchesWithinString("before '-1m'"), is(true));
@@ -543,16 +494,9 @@ public class RegexTest {
 
 	@Test
 	public void testCharactersWrappedByWithStarterAndEnder() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testCharactersWrappedByWithStarterAndEnder()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ([-+]?\b[1-9]+\d*(\.{1}\d+)?){1}
 		Regex pattern
 				= Regex.startingAnywhere()
 						.charactersWrappedBy('(', ')').once().toRegex();
-		System.out.println(pattern.getRegex());
 
 		assertThat(pattern.matchesWithinString("(-1) after"), is(true));
 		assertThat(pattern.matchesWithinString("before (-1m)"), is(true));
@@ -578,17 +522,10 @@ public class RegexTest {
 
 	@Test
 	public void testCharactersWrappedByWithStringStarterAndEnder() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testCharactersWrappedByWithStringStarterAndEnder()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ([-+]?\b[1-9]+\d*(\.{1}\d+)?){1}
 		Regex regex
 				= Regex.startingAnywhere()
 						.charactersWrappedBy("<<", ">>").once().toRegex();
 		final String pattern = regex.getRegex();
-		System.out.println(pattern);
 		assertThat(pattern, is("(<<(((?!>>).)*)>>){1}"));
 
 		assertThat(regex.matchesWithinString("<<-1>> after"), is(true));
@@ -610,13 +547,11 @@ public class RegexTest {
 		assertThat(regex.matchesEntireString("<<mid>>  "), is(false));
 		assertThat(regex.matchesEntireString("  <<mid>>"), is(false));
 		assertThat(regex.matchesEntireString("  <<mid>>  "), is(false));
-		regex.testAgainst("<<beginning>><<end>>").stream().forEachOrdered(s -> System.out.println(s));
 		assertThat(regex.matchesEntireString("<<beginning>><<end>>"), is(false));
 	}
 
 	@Test
 	public void testOrGroup() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testOrGroup()");
 		Regex regex = Regex.empty().beginOrGroup().literal("alice").or().literal("bob").or().literal("carol").or().literal("dan").endOrGroup().toRegex();
 
 		final String expectedRegex = "((alice)|(bob)|(carol)|(dan))";
@@ -630,7 +565,6 @@ public class RegexTest {
 
 	@Test
 	public void testOrGroupWithComplexOptions() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testOrGroup()");
 		Regex regex = Regex.empty().beginOrGroup().literal("alic").beginOrGroup().literal("e").or().literal("ia").endOrGroup().or().literal("bob").or().literal("carol").or().literal("dan").endOrGroup().toRegex();
 
 		final String expectedRegex = "((alic)((e)|(ia))|(bob)|(carol)|(dan))";
@@ -644,7 +578,6 @@ public class RegexTest {
 
 	@Test
 	public void testLiteralEscapesRegularExpressionCharacters() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testLiteralEscapesRegularExpressionCharacters()");
 		final String literal = "[a-b]*$(alice|bob).^?";
 		Regex regex = Regex.empty().literal(literal).once().toRegex();
 
@@ -657,7 +590,6 @@ public class RegexTest {
 
 	@Test
 	public void testLiteralMatches() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testLiteralMatches()");
 		final String literal = "alice";
 		Regex regex = Regex.empty().literal(literal).toRegex();
 
@@ -670,7 +602,6 @@ public class RegexTest {
 
 	@Test
 	public void testUppercaseCharacterClass() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testUppercaseCharacterClass()");
 		final String literal = "AliCE";
 		Regex regex = Regex.empty().uppercaseCharacter().oneOrMoreGreedy().toRegex();
 		final List<Match> matches = regex.getAllMatches(literal);
@@ -682,7 +613,6 @@ public class RegexTest {
 
 	@Test
 	public void testLowercaseCharacterClass() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testUppercaseCharacterClass()");
 		final String literal = "AliCEs";
 		Regex regex = Regex.empty().lowercaseCharacter().oneOrMoreGreedy().toRegex();
 		final List<Match> matches = regex.getAllMatches(literal);
@@ -694,12 +624,10 @@ public class RegexTest {
 
 	@Test
 	public void testLiteralMatchesMoreThanOnce() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testLiteralMatchesMoreThanOnce()");
 		final String literal = "alice";
 		Regex regex = Regex.empty().literal(literal).atLeastThisManyTimesGreedy(2).toRegex();
 
 		final String regex1 = regex.getRegex();
-		System.out.println(regex1);
 		assertThat(regex1, is("(alice){2,}"));
 
 		assertThat(regex.matchesWithinString(literal + literal), is(true));
@@ -712,17 +640,9 @@ public class RegexTest {
 
 	@Test
 	public void testNumberIncludingScientificNotationElement() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testNumberIncludingScientificNotationElement()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ([-+]?\b[1-9]+\d*(\.{1}\d+)?){1}
 		Regex pattern
 				= Regex.startingAnywhere()
 						.numberIncludingScientificNotation().once().toRegex();
-		System.out.println(pattern.getRegex());
-//		assertThat(pattern.toRegexString(),is("((([-+]?\\b([1-9]+\\d*|0+(?!\\d)))(\\.{1}(\\d+))?){1}([Ee][-+]?([1-9]+\\d*|0+(?!\\d)){1}(\\.{1}(\\d+))?)?){1}"));
 
 		assertThat(pattern.matchesWithinString("before -1 after"), is(true));
 		assertThat(pattern.matchesWithinString("before 2 after"), is(true));
@@ -774,11 +694,6 @@ public class RegexTest {
 
 	@Test
 	public void testAllGroups() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testAllGroups()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-
 		Regex pattern
 				= Regex.startingFromTheBeginning()
 						.literalCaseInsensitive("interval").once()
@@ -787,7 +702,6 @@ public class RegexTest {
 						.space().once()
 						.beginOrGroup().word().endOrGroup()
 						.endOfInput().toRegex();
-		System.out.println(pattern.getRegex());
 		assertThat(pattern.getRegex(), is("^((?i)(interval)(?-i)){1} {1}((([-+]?\\b([1-9]+\\d*|0+(?!\\d)))((\\.){1}(\\d+))?){1}([Ee][-+]?([1-9]+\\d*|0+(?!\\d)){1}((\\.){1}(\\d+))?)?){1} {1}((\\w+))$"));
 
 		String intervalString = "INTERVAL -1.999999999946489E-6 SECOND";
@@ -800,7 +714,6 @@ public class RegexTest {
 			Assert.fail("Match not found");
 		} else {
 			List<MatchedGroup> allGroups = firstMatch.get().allGroups();
-			allGroups.stream().forEachOrdered(s -> System.out.println(s));
 			assertThat(allGroups.size(), is(16));
 
 			final String contents = allGroups.get(3).getContents();
@@ -813,7 +726,6 @@ public class RegexTest {
 
 	@Test
 	public void testNamedCaptures() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testNamedCaptures()");
 		Regex intervalRegex
 				= Regex.startingFromTheBeginning()
 						.beginNamedCapture("interval").literalCaseInsensitive("interval").once().endNamedCapture()
@@ -845,7 +757,6 @@ public class RegexTest {
 
 	@Test
 	public void testRegexValueFinderOnce() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testRegexValueFinderOnce()");
 		RegexValueFinder intervalRegex
 				= Regex.startingFromTheBeginning()
 						.beginNamedCapture("interval").literalCaseInsensitive("interval").once().endNamedCapture()
@@ -862,7 +773,6 @@ public class RegexTest {
 
 	@Test
 	public void testRegexValueFinderMany() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testRegexValueFinderMany()");
 		RegexValueFinder intervalRegex
 				= Regex.empty()
 						.beginNamedCapture("value").numberIncludingScientificNotation().once().endNamedCapture()
@@ -878,7 +788,6 @@ public class RegexTest {
 
 	@Test
 	public void testRegexSplitter() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testRegexSplitter()");
 		RegexSplitter regex = Regex.empty().literal(" ").toSplitter();
 
 		String intervalString = "-1.999999999946489E-6 2 4 56   ";
@@ -891,12 +800,6 @@ public class RegexTest {
 
 	@Test
 	public void testNamedBackReferences() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testNamedBackReferences()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ^(?<interval>((?i)interval(?-i)){1}) {1}(?<value>([-+]?\b[1-9]+\d*(\.{1}\d+)?(((?i)E(?-i)){1}[-+]?[1-9]+\d*(\.{1}\d+)?)?(?!\S)){1}) {1}(?<unit>\w+)$
 		Regex intervalRegex
 				= Regex.startingFromTheBeginning()
 						.beginNamedCapture("interval").literalCaseInsensitive("interval").once().endNamedCapture()
@@ -928,17 +831,12 @@ public class RegexTest {
 
 	@Test
 	public void testNumberedBackReferencesWithSimpleCase() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testNumberedBackReferencesWithSimpleCase()");
 		final String VALUE_NAME = "value";
 		final String INTERVAL_NAME = "interval";
 		final String UNIT_NAME = "unit";
 		final String BACKREFERENCE_NAME = "backReference";
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ^(?<interval>((?i)interval(?-i)){1}) {1}(?<value>([-+]?\b[1-9]+\d*(\.{1}\d+)?(((?i)E(?-i)){1}[-+]?[1-9]+\d*(\.{1}\d+)?)?(?!\S)){1}) {1}(?<unit>\w+)$
-		Regex intervalRegex
+
+    Regex intervalRegex
 				= Regex.startingFromTheBeginning()
 						.beginNamedCapture(INTERVAL_NAME).literalCaseInsensitive("interval").once().endNamedCapture()
 						.space().once()
@@ -971,7 +869,6 @@ public class RegexTest {
 
 	@Test
 	public void testGroupsRemainConsistent() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testGroupsRemainConsistent()");
 		String string = "INTERVAL -1.999999999946489E-6 SECOND -1.999999999946489E-6";
 		List<MatchedGroup> groups
 				= Regex.startingFromTheBeginning()
@@ -981,7 +878,6 @@ public class RegexTest {
 						.space().once()
 						.beginNamedCapture("unit").word().endNamedCapture()
 						.space().once().toRegex().getFirstMatchFrom(string).get().allGroups();
-		groups.stream().forEachOrdered(g -> System.out.println(g));
 
 		assertThat(groups.get(0).toString(), is("MatchedGroup{ index=0, string=INTERVAL -1.999999999946489E-6 SECOND }"));
 		assertThat(groups.get(1).toString(), is("MatchedGroup{ index=1, string=INTERVAL}"));
@@ -1005,7 +901,6 @@ public class RegexTest {
 
 	@Test
 	public void testNumberedBackReferencesWithManyGroups() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testNumberedBackReferencesWithManyGroups()");
 		String string = "INTERVAL -1.999999999946489E-6 SECOND -1.999999999946489E-6";
 		List<MatchedGroup> groups
 				= Regex.startingFromTheBeginning()
@@ -1015,7 +910,6 @@ public class RegexTest {
 						.space().once()
 						.beginNamedCapture("unit").word().endNamedCapture()
 						.space().once().toRegex().getFirstMatchFrom(string).get().allGroups();
-		groups.stream().forEachOrdered(g -> System.out.println(g));
 
 		Regex regex
 				= Regex.startingFromTheBeginning()
@@ -1028,10 +922,8 @@ public class RegexTest {
 						.beginNamedCapture("secondValue").numberedBackReference(4).endNamedCapture().optionalManyGreedy()
 						.endOfInput().toRegex();
 
-		System.out.println(regex.getRegex());
 		assertThat(regex.toString(), is("^(?<interval>((?i)(interval)(?-i)){1}) {1}(?<value>((([-+]?\\b([1-9]+\\d*|0+(?!\\d)))((\\.){1}(\\d+))?){1}([Ee][-+]?([1-9]+\\d*|0+(?!\\d)){1}((\\.){1}(\\d+))?)?){1}) {1}(?<unit>(\\w+)) {1}(?<secondValue>\\4)*$"));
 
-		regex.testAgainst(string).stream().forEachOrdered(s -> System.out.println(s));
 		assertThat(regex.matchesEntireString(string), is(true));
 
 		final HashMap<String, String> allGroups = regex.getAllNamedCapturesOfFirstMatchWithinString(string);
@@ -1048,12 +940,6 @@ public class RegexTest {
 
 	@Test
 	public void testNumberLike() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testNumberLike()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ([-+]?\b[1-9]+\d*(\.{1}\d+)?){1}
 		Regex pattern
 				= Regex.startingAnywhere()
 						.numberLike().once().toRegex();
@@ -1078,12 +964,6 @@ public class RegexTest {
 
 	@Test
 	public void testGetAllMatches() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testGetAllMatches()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ([-+]?\b[1-9]+\d*(\.{1}\d+)?){1}
 		Regex numberlikeRegex
 				= Regex.startingAnywhere()
 						.numberLike().once().toRegex();
@@ -1129,18 +1009,12 @@ public class RegexTest {
 
 	@Test
 	public void testCaseInsensitiveAndEndOfString() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testCaseInsensitiveAndEndOfString()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ([-+]?\b[1-9]+\d*(\.{1}\d+)?){1}
 		Regex regex
 				= Regex.startingAnywhere()
 						.wordBoundary()
 						.beginCaseInsensitiveSection()
 						.literal("day").once()
-						.literal("s").onceOrNotAtAll()
+						.literal("s").onceOrNotAtAllGreedy()
 						.endCaseInsensitiveSection()
 						.wordBoundary()
 						.endOfTheString()
@@ -1163,22 +1037,15 @@ public class RegexTest {
 
 	@Test
 	public void testLiteralCaseInsensitive() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testLiteralCaseInsensitive()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ([-+]?\b[1-9]+\d*(\.{1}\d+)?){1}
 		Regex regex
 				= Regex.startingAnywhere()
 						.wordBoundary()
 						.literalCaseInsensitive("day").once()
-						.literalCaseInsensitive("s").onceOrNotAtAll()
+						.literalCaseInsensitive("s").onceOrNotAtAllGreedy()
 						.wordBoundary()
 						.endOfTheString().toRegex();
-		System.out.println(regex.getRegex());
-//		assertThat(toRegex.toRegexString(), is("\\b((?i)day(?-i)){1}((?i)s(?-i))?\\b$"));
-		assertThat(regex.getRegex(), is("\\b((?i)(day)(?-i)){1}((?i)(s)(?-i))?\\b$"));
+
+    assertThat(regex.getRegex(), is("\\b((?i)(day)(?-i)){1}((?i)(s)(?-i))?\\b$"));
 
 		assertThat(regex.matchesWithinString("day"), is(true));
 		assertThat(regex.matchesWithinString("days"), is(true));
@@ -1197,12 +1064,6 @@ public class RegexTest {
 
 	@Test
 	public void testLotsOfMatchesAndNamedGroups() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testLotsOfMatchesAndNamedGroups()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ^(?<interval>((?i)interval(?-i)){1}) {1}(?<value>([-+]?\b[1-9]+\d*(\.{1}\d+)?(((?i)E(?-i)){1}[-+]?[1-9]+\d*(\.{1}\d+)?)?(?!\S)){1}) {1}(?<unit>\w+)$
 		Regex regex
 				= Regex.startingAnywhere()
 						.beginNamedCapture("interval").literalCaseInsensitive("interval").once().endNamedCapture()
@@ -1211,7 +1072,7 @@ public class RegexTest {
 						.space().once()
 						.beginNamedCapture("unit")
 						.beginCaseInsensitiveSection()
-						.anyOf("DAY", "HOUR", "MINUTE", "SECOND").once().literal("S").onceOrNotAtAll()
+						.anyOf("DAY", "HOUR", "MINUTE", "SECOND").once().literal("S").onceOrNotAtAllGreedy()
 						.endCaseInsensitiveSection()
 						.endNamedCapture().toRegex();
 
@@ -1232,18 +1093,12 @@ public class RegexTest {
 
 	@Test
 	public void testEasyEndsWithMethod() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testEasyEndsWithMethod()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ([-+]?\b[1-9]+\d*(\.{1}\d+)?){1}
 		var regex
 				= Regex.startingAnywhere()
 						.wordBoundary()
 						.beginCaseInsensitiveSection()
 						.literal("day").once()
-						.literal("s").onceOrNotAtAll()
+						.literal("s").onceOrNotAtAllGreedy()
 						.endCaseInsensitiveSection()
 						.wordBoundary().toRegex();
 
@@ -1264,18 +1119,12 @@ public class RegexTest {
 
 	@Test
 	public void testEasyBeginsWithMethod() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testEasyBeginsWithMethod()");
-		// -2 days 00:00:00
-		// 1 days 00:00:5.5
-		// 0 days 00:00:-5.5
-		//
-		// ([-+]?\b[1-9]+\d*(\.{1}\d+)?){1}
 		var regex
 				= Regex.startingAnywhere()
 						.wordBoundary()
 						.beginCaseInsensitiveSection()
 						.literal("day").once()
-						.literal("s").onceOrNotAtAll()
+						.literal("s").onceOrNotAtAllGreedy()
 						.endCaseInsensitiveSection()
 						.wordBoundary().toRegex();
 
@@ -1495,22 +1344,21 @@ public class RegexTest {
 
 	@Test
 	public void testShouldMatch() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testShouldMatch()");
 		Regex regex
 				= Regex.startingAnywhere()
-						.beginCaseInsensitiveSection().literal("INTERVAL ").endCaseInsensitiveSection().onceOrNotAtAll()
-						.literal("'").onceOrNotAtAll()
-						.beginNamedCapture("days").numberLike().onceOrNotAtAll().endNamedCapture()
+						.beginCaseInsensitiveSection().literal("INTERVAL ").endCaseInsensitiveSection().onceOrNotAtAllGreedy()
+						.literal("'").onceOrNotAtAllGreedy()
+						.beginNamedCapture("days").numberLike().onceOrNotAtAllGreedy().endNamedCapture()
 						.beginGroup().space().once()
-						.beginCaseInsensitiveSection().literal("day").once().literal('s').onceOrNotAtAll().endCaseInsensitiveSection()
-						.onceOrNotAtAll().space().onceOrNotAtAll().endGroup().onceOrNotAtAll()
+						.beginCaseInsensitiveSection().literal("day").once().literal('s').onceOrNotAtAllGreedy().endCaseInsensitiveSection()
+						.onceOrNotAtAllGreedy().space().onceOrNotAtAllGreedy().endGroup().onceOrNotAtAllGreedy()
 						.beginNamedCapture("hours").numberLike().once().endNamedCapture()
 						.literal(":")
 						.beginNamedCapture("minutes").numberLike().once().endNamedCapture()
 						.literal(":")
 						.beginNamedCapture("seconds").numberLikeIncludingScientificNotation().once().endNamedCapture()
-						.beginNamedCapture("nanos").number().onceOrNotAtAll().endNamedCapture()
-						.literal("'").onceOrNotAtAll().toRegex();
+						.beginNamedCapture("nanos").number().onceOrNotAtAllGreedy().endNamedCapture()
+						.literal("'").onceOrNotAtAllGreedy().toRegex();
 
 		shouldMatchTests(regex, "0 -2:0:0.0 DAY TO SECOND", "0", "-2", "0", "0.0", "");
 		shouldMatchTests(regex, "0 day -2:0:0.0 DAY TO SECOND", "0", "-2", "0", "0.0", "");
@@ -1530,7 +1378,6 @@ public class RegexTest {
 
 	@Test
 	public void testAnyCharacterExcept() {
-		System.out.println("nz.co.gregs.regexi.api.RegexTest.testAnyCharacterExcept()");
 
 		PartialRegex legalStartingCharacter = Regex.empty().beginSetIncluding()
 				.includeLetters()

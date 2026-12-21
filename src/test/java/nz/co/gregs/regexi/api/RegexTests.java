@@ -69,7 +69,7 @@ public class RegexTests {
 					System.out.println(string);
 				}
 			} else {
-				System.out.println("success: [" + i + "]");
+				// successful so move on
 			}
 		}
 		if (failed > 0) {
